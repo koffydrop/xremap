@@ -9,10 +9,10 @@ use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::Path;
 
-pub fn main(log_window_changes: bool, allow_launch: bool) -> anyhow::Result<()> {
+pub fn main(log_window_changes: bool, allow_launch: bool, nice: i32) -> anyhow::Result<()> {
     let uid = getuid().as_raw();
     let socket_path = format!("/run/xremap/{uid}/xremap.sock");
-    let mut command_runner = CommandRunner::new(allow_launch);
+    let mut command_runner = CommandRunner::new(allow_launch, nice);
     let mut wmclient = build_client(log_window_changes);
 
     // This must be done to connect.

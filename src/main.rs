@@ -216,11 +216,6 @@ fn main() -> anyhow::Result<()> {
         return print_open_windows();
     }
 
-    if bridge {
-        // Default deny launch
-        return bridge::main(!no_window_logging, allow_launch.unwrap_or(false));
-    }
-
     // Configuration
     let mut config = match config::load_configs(&config_paths) {
         Ok(config) => config,
@@ -234,6 +229,12 @@ fn main() -> anyhow::Result<()> {
             e
         ),
     };
+
+    if bridge {
+        // Default deny launch
+        return bridge::main(!no_window_logging, allow_launch.unwrap_or(false), config.launch_process_nice);
+    }
+
     let watch_devices = watch.contains(&WatchTargets::Device);
     let watch_config = watch.contains(&WatchTargets::Config);
 
@@ -252,7 +253,8 @@ fn main() -> anyhow::Result<()> {
 
     // wmclient
     // Default allow launch (Change to false in a major upgrade)
-    let mut mainctrl = MainController::new(!no_window_logging, allow_launch.unwrap_or(true));
+    let mut mainctrl =
+        MainController::new(!no_window_logging, allow_launch.unwrap_or(true), config.launch_process_nice);
 
     // EventHandler
     let mut handler = EventHandler::new(timer, &config.default_mode, delay);

@@ -15,7 +15,7 @@ derive-where = "1.6.1"
 env_logger = "0.11.10"
 evdev = "0.13.2"
 fork = "0.7"
-futures-util = {version = "0.3", optional = true}
+futures-util = { version = "0.3", optional = true }
 indoc = "2.0"
 lazy_static = "1.5.0"
 log = "0.4.29"
@@ -37,6 +37,7 @@ wayland-protocols = { version = "0.32.10", features = ["client"], optional = tru
 wayland-scanner = { version = "0.31.10", optional = true }
 wayland-backend = { version = "0.3.15", optional = true }
 indexmap = { version = "2.14.0", features = ["serde"] }
+rustix = { version = "1.1.4", features = ["process"] }
 
 [dev-dependencies]
 fastrand = "2.4.1"
@@ -50,7 +51,7 @@ wlroots = ["wayland-client", "wayland-protocols-wlr"]
 udev = ["dep:udev"]
 niri = ["niri-ipc"]
 device-test = []
-cosmic = [ "wayland-client","wayland-scanner","wayland-backend"]
+cosmic = ["wayland-client", "wayland-scanner", "wayland-backend"]
 socket = ["futures-util", "zbus"]
 pantheon = ["zbus"]
 

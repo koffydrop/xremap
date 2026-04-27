@@ -51,6 +51,8 @@ pub struct Config {
     pub config_watch_debounce_ms: u64,
     #[serde(default)]
     pub notifications: bool,
+    #[serde(default)]
+    pub launch_process_nice: i32,
 
     // Data is not used by any part of the application.
     // but can be used with Anchors and Aliases

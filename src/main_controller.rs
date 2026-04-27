@@ -9,10 +9,10 @@ pub struct MainController {
 }
 
 impl MainController {
-    pub fn new(log_window_changes: bool, allow_launch: bool) -> Self {
+    pub fn new(log_window_changes: bool, allow_launch: bool, nice: i32) -> Self {
         Self {
             wmclient: build_client(log_window_changes),
-            command_runner: CommandRunner::new(allow_launch),
+            command_runner: CommandRunner::new(allow_launch, nice),
             allow_launch,
         }
     }

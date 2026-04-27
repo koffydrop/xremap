@@ -7,13 +7,15 @@ pub struct CommandRunner {
     // Whether we've called a sigaction for spawing commands or not
     sigaction_set: bool,
     allow_launch: bool,
+    target_nice: i32,
 }
 
 impl CommandRunner {
-    pub fn new(allow_launch: bool) -> Self {
+    pub fn new(allow_launch: bool, nice: i32) -> Self {
         Self {
             sigaction_set: false,
             allow_launch,
+            target_nice: nice,
         }
     }
 
@@ -40,6 +42,19 @@ impl CommandRunner {
                 match fork() {
                     Ok(Fork::Child) => {
                         setsid().expect("Failed to setsid.");
+                        match rustix::process::nice(0) {
+                            Ok(current_nice) => match rustix::process::nice(-(current_nice - self.target_nice)) {
+                                Ok(nice) => nice,
+                                Err(e) => {
+                                    error!("Failed to set nice: {e}");
+                                    -1
+                                }
+                            },
+                            Err(e) => {
+                                error!("Failed to get current niceness: {e}");
+                                -1
+                            }
+                        };
                         match Command::new(&command[0])
                             .args(&command[1..])
                             .stdin(Stdio::null())
